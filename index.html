@@ -1,0 +1,815 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Jeremy Guillory</title>
+  <!-- Google Fonts with full latin-ext subset so diacritics like "ć" in Marina Abramović render natively on iOS & desktop -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&subset=latin,latin-ext&display=swap" rel="stylesheet" />
+  <style>
+    /* ============================================================
+       OPTION A: Self-Contained Squarespace Code Block + Custom CSS
+       Zero Fluid Engine grid, exact spacing on desktop & iPhone,
+       Warm Editorial Paper palette, full-width Retina galleries.
+       ============================================================ */
+    :root {
+      --bg: #F7F4EE;
+      --surface: #EFEAE0;
+      --border: #DDD5C7;
+      --ink: #1C1B19;
+      --body: #2E2C28;
+      --muted: #5F5A52;
+      --accent: #C84B31;
+      --accent-hover: #AD3C24;
+      --white: #FFFFFF;
+
+      --font-display: 'Cormorant Garamond', 'Iowan Old Style', Georgia, serif;
+      --font-body: 'EB Garamond', 'Iowan Old Style', Georgia, serif;
+
+      --text-max: 720px;
+      --media-max: 1120px;
+      --gutter: clamp(20px, 5vw, 48px);
+      --section-gap: clamp(56px, 8vw, 96px);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      background-color: var(--bg);
+      color: var(--ink);
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg);
+      color: var(--body);
+      font-family: var(--font-body);
+      font-size: clamp(18px, 1.35vw, 20px);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+
+    a {
+      color: var(--accent);
+      text-decoration: underline;
+      text-decoration-thickness: 1px;
+      text-underline-offset: 3px;
+      transition: color 0.16s ease;
+    }
+
+    a:hover {
+      color: var(--accent-hover);
+    }
+
+    main {
+      padding-top: clamp(48px, 8vh, 88px);
+      padding-bottom: clamp(72px, 10vh, 120px);
+    }
+
+    .text-col {
+      max-width: calc(var(--text-max) + var(--gutter) * 2);
+      margin: 0 auto;
+      padding-left: var(--gutter);
+      padding-right: var(--gutter);
+    }
+
+    .media-col {
+      max-width: calc(var(--media-max) + var(--gutter) * 2);
+      margin: 0 auto;
+      padding-left: var(--gutter);
+      padding-right: var(--gutter);
+    }
+
+    /* Opening Narrative */
+    .intro h1 {
+      font-family: var(--font-display);
+      font-size: clamp(2.1rem, 4.2vw, 2.9rem);
+      font-weight: 400;
+      line-height: 1.18;
+      letter-spacing: -0.01em;
+      color: var(--ink);
+      margin: 0 0 1.25rem 0;
+    }
+
+    .intro p {
+      margin: 0 0 1.15rem 0;
+      color: var(--body);
+    }
+
+    .intro p:last-child {
+      margin-bottom: 0;
+    }
+
+    /* Portrait */
+    .portrait {
+      margin-top: clamp(32px, 5vw, 52px);
+    }
+
+    .portrait img {
+      display: block;
+      width: 100%;
+      max-width: 560px;
+      height: auto;
+      border-radius: 2px;
+    }
+
+    /* Section Headings */
+    .section-block {
+      margin-top: var(--section-gap);
+    }
+
+    .section-title {
+      font-family: var(--font-display);
+      font-size: clamp(1.85rem, 3.2vw, 2.35rem);
+      font-weight: 400;
+      line-height: 1.2;
+      color: var(--ink);
+      margin: 0 0 0.35rem 0;
+      letter-spacing: -0.01em;
+    }
+
+    .section-sub {
+      font-family: var(--font-display);
+      font-size: 1.15rem;
+      font-weight: 400;
+      color: var(--muted);
+      margin: 0 0 1.5rem 0;
+    }
+
+    /* Selected Track Record */
+    .track-list {
+      display: flex;
+      flex-direction: column;
+      gap: 1.05rem;
+    }
+
+    .track-list p {
+      margin: 0;
+    }
+
+    .track-list strong {
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .pill-acquired {
+      display: inline-block;
+      margin: 0 0.35rem 0 0.25rem;
+      padding: 0.12rem 0.55rem;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      font-size: 0.65em;
+      font-weight: 500;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      line-height: 1.35;
+      color: var(--accent);
+      background-color: rgba(200, 75, 49, 0.07);
+      border: 1px solid rgba(200, 75, 49, 0.45);
+      border-radius: 999px;
+      vertical-align: 2px;
+    }
+
+    .track-edu {
+      margin-top: 1.5rem;
+      padding-top: 1rem;
+      border-top: 1px solid var(--border);
+      font-style: italic;
+      color: var(--muted);
+      font-size: 0.95em;
+    }
+
+    /* Selected Projects Divider */
+    .projects-heading {
+      margin-top: var(--section-gap);
+      padding-top: clamp(36px, 5vw, 56px);
+      border-top: 1px solid var(--border);
+    }
+
+    .projects-heading .section-title {
+      margin-bottom: 0;
+    }
+
+    /* Project Entry */
+    .project {
+      margin-top: clamp(44px, 6.5vw, 76px);
+    }
+
+    .project.first-project {
+      margin-top: clamp(24px, 3.5vw, 40px);
+    }
+
+    .project-header {
+      margin-bottom: 1.1rem;
+    }
+
+    .project-title {
+      font-family: var(--font-display);
+      font-size: clamp(1.65rem, 2.8vw, 2.15rem);
+      font-weight: 400;
+      line-height: 1.2;
+      color: var(--ink);
+      margin: 0 0 0.15rem 0;
+    }
+
+    .project-dates {
+      font-family: var(--font-display);
+      font-size: 1.1rem;
+      color: var(--muted);
+      margin: 0;
+    }
+
+    .project-copy p {
+      margin: 0 0 1.05rem 0;
+    }
+
+    .project-copy p:last-child {
+      margin-bottom: 0;
+    }
+
+    .quotes {
+      margin-top: 1.25rem;
+      padding-left: 1.1rem;
+      border-left: 2px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    .quotes p {
+      margin: 0;
+      font-size: 0.96em;
+    }
+
+    /* ============================================================
+       RAZOR-SHARP SWIPEABLE GALLERIES (CSS Scroll-Snap)
+       Edge-to-edge full width on iPhone, generous framed view on desktop
+       ============================================================ */
+    .gallery-section {
+      margin-top: clamp(22px, 3vw, 32px);
+    }
+
+    .gallery-shell {
+      position: relative;
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 2px;
+      overflow: hidden;
+    }
+
+    .gallery-track {
+      display: flex;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      scroll-behavior: smooth;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+      background-color: #161513;
+    }
+
+    .gallery-track::-webkit-scrollbar {
+      display: none;
+    }
+
+    .gallery-slide {
+      flex: 0 0 100%;
+      width: 100%;
+      scroll-snap-align: center;
+      scroll-snap-stop: always;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      aspect-ratio: 3 / 2;
+      background-color: #161513;
+    }
+
+    .gallery-slide img {
+      max-width: 100%;
+      max-height: 100%;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+      display: block;
+    }
+
+    .gallery-nav {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 40px;
+      height: 40px;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      border-radius: 50%;
+      background: rgba(28, 27, 25, 0.62);
+      color: var(--white);
+      font-size: 22px;
+      line-height: 1;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 2;
+      transition: background 0.16s ease;
+    }
+
+    .gallery-nav:hover {
+      background: var(--accent);
+    }
+
+    .gallery-nav.prev { left: 12px; }
+    .gallery-nav.next { right: 12px; }
+
+    .gallery-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 8px 12px;
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    .gallery-thumbs {
+      display: flex;
+      gap: 5px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+
+    .gallery-thumbs::-webkit-scrollbar {
+      display: none;
+    }
+
+    .gallery-thumb {
+      width: 44px;
+      height: 30px;
+      flex: 0 0 auto;
+      padding: 0;
+      border: 2px solid transparent;
+      border-radius: 2px;
+      overflow: hidden;
+      cursor: pointer;
+      background: #1C1B19;
+      opacity: 0.55;
+      transition: opacity 0.15s ease, border-color 0.15s ease;
+    }
+
+    .gallery-thumb.active,
+    .gallery-thumb:hover {
+      opacity: 1;
+      border-color: var(--accent);
+    }
+
+    .gallery-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .gallery-counter {
+      flex: 0 0 auto;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Single Photo & Video */
+    .single-media {
+      margin-top: clamp(22px, 3vw, 32px);
+    }
+
+    .single-media img {
+      display: block;
+      width: 100%;
+      height: auto;
+      border-radius: 2px;
+      border: 1px solid var(--border);
+    }
+
+    .video-frame {
+      margin-top: 20px;
+      border-radius: 2px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: #161513;
+    }
+
+    .video-frame video {
+      display: block;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background: #000;
+    }
+
+    /* Closing CTA */
+    .closing {
+      margin-top: var(--section-gap);
+      padding-top: clamp(44px, 6vw, 68px);
+      border-top: 1px solid var(--border);
+      text-align: center;
+    }
+
+    .closing h2 {
+      font-family: var(--font-display);
+      font-size: clamp(1.9rem, 3.5vw, 2.5rem);
+      font-weight: 400;
+      color: var(--ink);
+      margin: 0 0 1.4rem 0;
+    }
+
+    .cta-btn {
+      display: inline-block;
+      font-family: var(--font-body);
+      font-size: 1rem;
+      letter-spacing: 0.02em;
+      padding: 0.8rem 2.3rem;
+      background-color: var(--accent);
+      color: var(--white);
+      border: none;
+      border-radius: 2px;
+      cursor: pointer;
+      text-decoration: none;
+      transition: background-color 0.16s ease;
+    }
+
+    .cta-btn:hover {
+      background-color: var(--accent-hover);
+      color: var(--white);
+    }
+
+    /* Mobile: Full-bleed edge-to-edge photos so they fill the iPhone screen sharply */
+    @media (max-width: 720px) {
+      .media-col {
+        padding-left: 0;
+        padding-right: 0;
+      }
+      .gallery-shell,
+      .single-media img,
+      .video-frame {
+        border-left: none;
+        border-right: none;
+        border-radius: 0;
+      }
+      .gallery-slide {
+        aspect-ratio: 4 / 3;
+      }
+      .gallery-nav {
+        width: 34px;
+        height: 34px;
+        font-size: 18px;
+      }
+      .portrait img {
+        max-width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <!-- 1. Opening Narrative -->
+    <section class="intro text-col">
+      <h1>Hi, I’m Jeremy.</h1>
+      <p>
+        I build spatial audio concert halls with the
+        <a href="https://www.sonic-sphere.com/" target="_blank" rel="noopener">Sonic Sphere team</a>.
+        They’re a bit like spaceships for your mind.
+      </p>
+      <p>
+        Most of my career has been in engineering. I’ve designed military aircraft, microchips for the iPhone, electric motorcycles, and self-driving cars. I’ve been on the founding team of six companies, three of which have been acquired.
+      </p>
+      <p>
+        My path has also taken a few good detours. I drove for Uber in San Francisco for a while, which turned out to be one of my favorite jobs. I got to spend all day meeting strangers and catching fragments of their stories. Another switchback ran through film: special effects for
+        <a href="https://www.youtube.com/watch?v=aVW8ABxPNLk" target="_blank" rel="noopener">a music video</a>,
+        producing a TV pilot (<a href="https://youtu.be/72MQx4Qol5M" target="_blank" rel="noopener"><em>Zoo Idiots</em></a> with
+        <a href="https://www.instagram.com/findingnimesh/?hl=en" target="_blank" rel="noopener">Nimesh Patel</a>), and working on
+        <a href="https://www.stayawakethefilm.com/" target="_blank" rel="noopener"><em>Stay Awake</em></a>,
+        an award-winning feature that premiered at the Berlinale (a bit more is on
+        <a href="https://www.imdb.com/name/nm13048596" target="_blank" rel="noopener">my IMDb page</a>).
+      </p>
+      <p>
+        The best detour happened on the last day of a vacation in Turkey, when I fell in love with my tour guide. That led, unexpectedly and very happily, to marriage, family, and life in Istanbul, where I live on the shore of the Marmara Sea.
+      </p>
+
+      <div class="portrait">
+        <img
+          src="assets/hires/IMG_8664.jpg"
+          alt="Jeremy Guillory"
+          loading="eager"
+          decoding="async"
+        />
+      </div>
+    </section>
+
+    <!-- 2. Selected Track Record -->
+    <section class="section-block text-col">
+      <h2 class="section-title">Selected Track Record</h2>
+      <p class="section-sub">2004 – Present</p>
+      <div class="track-list">
+        <p><strong>Sonic Sphere</strong> <em>(2023–Present)</em> — <strong>Co-Founder.</strong> Producer, manufacturing engineer, and utility player bringing spherical audiovisual concert halls to Burning Man and The Shed in New York.</p>
+        <p><strong>Northampton Labs</strong><span class="pill-acquired">Acquired</span><em>(2019–2023)</em> — <strong>Co-Founder.</strong> Built and scaled the company through its acquisition in 2023.</p>
+        <p><strong>Tamosi</strong> <em>(2018–2019)</em> — <strong>Founding Team.</strong> I teamed up with one of my professors from UT to spin out a technology he’d developed. We were selected for NSF I-Corps and won NSF SBIR Phase I funding.</p>
+        <p><strong>Monday Motorbikes</strong><span class="pill-acquired">Acquired</span><em>(2016–2018)</em> — <strong>Director of Manufacturing / Founding Team.</strong> Turned our prototype bike into a manufacturable product.</p>
+        <p><strong>Cruise Automation</strong><span class="pill-acquired">Acquired</span><em>(2013)</em> — <strong>Initial Co-Founder</strong> with Kyle Vogt (Y Combinator). Parted ways early; later acquired by General Motors.</p>
+        <p><strong>Startupbootcamp SF &amp; Berlin</strong> <em>(2013–2015)</em> — <strong>COO &amp; Entrepreneur in Residence.</strong> Evaluated transportation startups and led fundraising across both accelerators, raising several million dollars from partners including Airbus, Nokia, Cisco, and Castrol.</p>
+        <p><strong>3 Day Startup</strong> <em>(2010–2012)</em> — <strong>Co-Founder.</strong> Scaled a hands-on entrepreneurship program to 40 universities worldwide, helping launch 27 funded companies.</p>
+        <p><strong>Cirrus Logic</strong> <em>(2008–2009)</em> — <strong>Assembly Engineer.</strong> Lead thermal validation engineer on the iPhone 3GS audio chip, managing assembly engineering with Cirrus’s highest-volume contract manufacturer in China at 250 million units a year.</p>
+        <p><strong>US Air Force</strong> <em>(2004–2007)</em> — <strong>Manufacturing &amp; Sourcing Engineer.</strong> Managed assembly and supply chain for T-38 trainer jet avionics upgrades, then spent two years on aircraft source selection evaluating manufacturing and supply chain plans for the Air Force’s highest-profile program at the time.</p>
+      </div>
+      <p class="track-edu">
+        Education: MS Mechanical Engineering, UT Austin (DoD Fellowship) · BS Mechanical Engineering, University of Louisiana
+      </p>
+    </section>
+
+    <!-- 3. Selected Projects -->
+    <section class="projects-heading text-col">
+      <h2 class="section-title">Selected Projects</h2>
+    </section>
+
+    <!-- Sonic Sphere -->
+    <article class="project first-project">
+      <div class="text-col">
+        <div class="project-header">
+          <h3 class="project-title">Sonic Sphere</h3>
+          <p class="project-dates">2023 – Present</p>
+        </div>
+        <div class="project-copy">
+          <p>
+            Sonic Spheres are fully spherical audiovisual concert halls. They are a laboratory of the senses, an inter-active architecture of sound, light and movement that charts the edges of experience and consciousness. We have recently produced installations at Burning Man, and The Shed in New York City.
+          </p>
+          <div class="quotes">
+            <p><em>“The show of the summer”</em> — Fast Company Magazine</p>
+            <p><em>“It’s a pretty incredible experience… you’re really transported to another space.”</em> — Marina Abramović</p>
+            <p><em>“Probably the best, coolest, wildest, trippiest thing I’ve seen in a long time… Don’t miss it.”</em> — Ethan Hawke, actor</p>
+            <p><em>“Once people experience The Sphere, they’ll want to have all their public entertainment, speaking, theatre, drama, music in the sphere… just because… it’s so much better.”</em> — Steve Miller, Steve Miller Band</p>
+            <p><em>“Unremarkable at best”</em> — The New York Times</p>
+          </div>
+        </div>
+      </div>
+      <div class="media-col gallery-section">
+        <div class="gallery-shell" data-gallery="sonic-sphere"></div>
+      </div>
+    </article>
+
+    <!-- Monday Motorbikes -->
+    <article class="project">
+      <div class="text-col">
+        <div class="project-header">
+          <h3 class="project-title">Monday Motorbikes</h3>
+          <p class="project-dates">2015 – 2018</p>
+        </div>
+        <div class="project-copy">
+          <p>
+            Monday Motorbikes was a team determined to make the world’s sexiest electric bike. I was their one and only manufacturing engineer, and was in charge of taking our beautiful designs and making them at scale. Monday Motorbikes was acquired in 2018.
+          </p>
+          <div class="quotes">
+            <p><em>“Best Stuff of the Year”</em> (1st place of 25 featured products) — GQ Magazine</p>
+            <p><em>“the Tesla of motorbikes”</em> — TechCrunch</p>
+          </div>
+        </div>
+      </div>
+      <div class="media-col gallery-section">
+        <div class="gallery-shell" data-gallery="monday-motorbikes"></div>
+      </div>
+    </article>
+
+    <!-- Battlebots -->
+    <article class="project">
+      <div class="text-col">
+        <div class="project-header">
+          <h3 class="project-title">Battlebots</h3>
+          <p class="project-dates">long ago!</p>
+        </div>
+        <div class="project-copy">
+          <p>
+            I once put together a team to compete in Comedy Central’s show Battlebots. Our robot was called Bot-A-Bing. It was like a big, remote controlled metal pizza box.
+          </p>
+        </div>
+      </div>
+      <div class="media-col gallery-section">
+        <div class="gallery-shell" data-gallery="battlebots"></div>
+      </div>
+    </article>
+
+    <!-- Self Driving Cars -->
+    <article class="project">
+      <div class="text-col">
+        <div class="project-header">
+          <h3 class="project-title">Self Driving Cars</h3>
+          <p class="project-dates">2006 – 2013</p>
+        </div>
+        <div class="project-copy">
+          <p>
+            When I was a child my parents gave me a picture book about robots. I saw that in the future we could build machines that came to life and would work alongside humans to make the world a more beautiful place. I wanted to contribute to that.
+          </p>
+          <p>
+            My dream of contributing to this branch of technology came true in 2006 when I was hired to work for Graymatter Autonomous Vehicle Systems, a startup that had been one of the finishers in the prestigious DARPA Grand Challenge. Despite hiring a world-class team, despite building truly ground-breaking technology, Graymatter was over a decade too early. It was a powerful (and confusing!) first lesson in business to see the company painfully, slowly shut down.
+          </p>
+          <p>
+            I retreated to a PhD program at the University of Texas at Austin. I wanted to level up my technical skills, to learn why Graymatter failed, and learn how to build a self-driving car startup that would succeed. I decided that the best way to learn about startups was to teach. During grad school, I co-founded a non-profit called 3 Day Startup which became perhaps the largest collegiate entrepreneurship program in the world. It is still running, over a decade later. As graduation neared, I became convinced that I was going to move to San Francisco to pursue my tech dreams. In preparation, I spent six months full-time feverishly developing a new self-driving car technical and business concept. I read every word that Paul Graham ever wrote, packed my bags, and headed out West in my pickup truck.
+          </p>
+          <p>
+            I started Cruise Automation with Kyle Vogt in 2013 aboard a ship called the Maritol, which was docked in San Francisco bay. Cruise was admitted to YCombinator. Development and fundraising started swiftly, but so did our disagreements. Kyle and I parted ways soon after founding the company together.
+          </p>
+          <p>
+            Three years later, Cruise Automation was acquired by General Motors. As of 2026, Cruise is mostly disbanded.
+          </p>
+        </div>
+      </div>
+      <div class="media-col single-media">
+        <img
+          src="https://images.squarespace-cdn.com/content/v1/659a30bd504f0e4ebcbd6580/0592e83b-ae34-48dd-ae81-6a2081a43a6c/50836016086_328ba3df71_k.jpg?format=2500w"
+          alt="Cruise autonomous vehicle"
+          loading="lazy"
+          decoding="async"
+        />
+      </div>
+    </article>
+
+    <!-- Photography -->
+    <article class="project">
+      <div class="text-col">
+        <div class="project-header">
+          <h3 class="project-title">Photography</h3>
+          <p class="project-dates">2017 – Present</p>
+        </div>
+        <div class="project-copy">
+          <p>
+            I am a student of photography. I primarily shoot on the DJI Mavic series for aerials, and the Sony A7 series for hand-held photos. I have been incredibly fortunate to apprentice under Scott London and to have learned an enormous amount from Miguel Martinez.
+          </p>
+          <p>
+            My work has been viewed millions of times online, and has been printed in Discover Magazine, Axis Magazine, Craft Magazine, Lonely Planet, Bau Meister Magazine, and others.
+          </p>
+        </div>
+      </div>
+      <div class="media-col gallery-section">
+        <div class="gallery-shell" data-gallery="photography"></div>
+        <div class="video-frame">
+          <video
+            id="aerialVideo"
+            controls
+            playsinline
+            preload="metadata"
+            poster="https://video.squarespace-cdn.com/content/v1/659a30bd504f0e4ebcbd6580/1c70afad-87ec-41c2-87f3-25a82d7e7cbe/thumbnail"
+          ></video>
+        </div>
+      </div>
+    </article>
+
+    <!-- Closing CTA -->
+    <section class="closing text-col">
+      <h2>Say hello.</h2>
+      <a class="cta-btn" href="https://www.linkedin.com/in/jeremyguillory/" target="_blank" rel="noopener">Contact</a>
+    </section>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/hls.js@1"></script>
+  <script>
+    // Video playback (native HLS on iOS/Safari, hls.js on Chrome/Firefox)
+    (function () {
+      const video = document.getElementById('aerialVideo');
+      const src = 'https://video.squarespace-cdn.com/content/v1/659a30bd504f0e4ebcbd6580/1c70afad-87ec-41c2-87f3-25a82d7e7cbe/playlist.m3u8';
+      if (!video) return;
+      if (video.canPlayType('application/vnd.apple.mpegurl')) {
+        video.src = src;
+      } else if (window.Hls && Hls.isSupported()) {
+        const hls = new Hls();
+        hls.loadSource(src);
+        hls.attachMedia(video);
+      }
+    })();
+
+    // Request max crisp resolution (?format=2500w) from Squarespace CDN for every slide
+    const fullRes = (u) => u.includes('squarespace-cdn.com') ? u.replace(/\?format=\w+/, '') + '?format=2500w' : u;
+    const thumbRes = (u) => u.includes('squarespace-cdn.com') ? u.replace(/\?format=\w+/, '') + '?format=300w' : (u.includes('googleusercontent.com') ? u.replace(/=w\d+$/, '=w300') : u);
+
+    const GALLERIES = {
+      'sonic-sphere': [
+        'https://images.squarespace-cdn.com/content/v1/659a30bd504f0e4ebcbd6580/43be87f2-a527-4a6d-8784-48709809d8fd/DSC01921.jpg',
+        'https://images.squarespace-cdn.com/content/v1/659a30bd504f0e4ebcbd6580/1c26556a-ba30-4379-b6b5-07b30f829577/DSC01830+RETOUCHED+-+Option+1.jpeg',
+        'https://images.squarespace-cdn.com/content/v1/659a30bd504f0e4ebcbd6580/c5d5686d-b030-4f28-aa9b-2c64bde0c3eb/DSC01818.jpg',
+        'https://images.squarespace-cdn.com/content/v1/659a30bd504f0e4ebcbd6580/45910066-215e-4308-b587-2a99d2827ff6/2023.06.23+-+The+Shed+-+Sonic+Sphere+-+by+Ahad+Subzwari+%40aalisub_0083.jpg',
+        'https://images.squarespace-cdn.com/content/v1/659a30bd504f0e4ebcbd6580/9b9aa57b-c6b5-41fd-871d-a96ec7e8464e/WhatsApp+Image+2023-07-16+at+10.21.55+PM.jpg',
+        'https://images.squarespace-cdn.com/content/v1/659a30bd504f0e4ebcbd6580/9d0a707a-b6c5-465a-aef3-989a253271fb/2023.06.23+-+The+Shed+-+Sonic+Sphere+-+by+Ahad+Subzwari+%40aalisub_0056.jpg',
+        'https://images.squarespace-cdn.com/content/v1/659a30bd504f0e4ebcbd6580/5cd784c1-1d16-4a9b-85ca-b379f3e6ca1a/IMG_1353.jpg',
+        'https://images.squarespace-cdn.com/content/v1/659a30bd504f0e4ebcbd6580/348b6900-75a3-4266-ad5c-d3aee5c76e3b/DSC02478.jpg',
+        'https://images.squarespace-cdn.com/content/v1/659a30bd504f0e4ebcbd6580/9876eb47-c955-4696-9f61-cf7372b5760e/2023.06.16+-+The+Shed+-+Sonic+Sphere+-+Opening+Night+-+by+Ahad+Subzwari+%40aalisub_0017.jpg',
+        'https://lh3.googleusercontent.com/pw/AP1GczMgFcjyp7ooNVTqhYj6LwpwPzoo2RaOnI6UKodH7jdXZ7YIaXRu5mpheHHTEMuhHg6QYch-yJTUS0dylsCZ47QVrRBiErQUPScdNYmGRoKYW1dOg3s93f01iAeemot6svVfjXY-BwvRrxTl6MwMsCNZHOM-jRcYZo5oRvroxq7wF4-ZUxAldOmqLZHhsZJ93CJDfzP8kUbbvass2GKjiXvkkw9MaeLhBf49v-M51qE0JbRfLihDB22HC_Czi8GIkzdgOr7UxJatB2duOr0XNBpCM1y1dOMUooVNP_eVzmR28A8K4w_f9I0VCD-ADvl0cTzVbkbTkNe7Ycv3k4FivEfl0U5bgkDcbmuwvaRsDfA5qe2f10lnJqCIiNNV0iE6f6Lt021YTAkmudQke9PHUIpTDgLnVUultmaW9J0cXh1xgj7BtuHXemDi6zL09rLsnM78mdjScmQMRtnlCu7ew3fYrX-7mJVbitS39kmNFw2nCkUgSRENjvCrn0SjOFwGnyQ0dVItgYVEnVfUWwuyfKlLuacDbMchA9wW9LNyn2Yc4haqfSl3mvAy6T86GWuvRyKAvGvEYFw2FzSzT0t2bxiLAsYOoo1OBT7jZvxnBHyQTDTRZoLC-OEztg8EPFxmG5paKTji-uFcyUo5OXL8NsPVJqe-vBBEGqVVFrX0X-cQ-uENI6_1rP81Upf1oVihZM-VT2xsNPHmZahH53HHSkQrf6Ogpn-VvkOArwUP8TZmkfnyHDs3YMjSLoLqfFPH3IiXnSkLvaAYuhh4Xm_Ew2dtyZ-lgXMZfXfamzaC5hJs5P3VlBON0qiWxyc-jnUYZpKVpR7YfeJGmfsrCJVY3N_eix_i8hwSMAbg6Q979NYYi56tK606x-t30Ud6fB06ykADPmUE043iUlPBUg8mC8EUReFh6d1Jd5hx0cFaUirtXIjsaLWKGg_Pqe_9igM8p8097L4sHecX0nspned6OGeE-VTpoOndQEFNwo19yy4DblR7FaFBttE0W3jMoxY1i49pL2gBJ7RlaIWhs75LmZFUo5Zz04ytMhrssZp-tTkXNVerQDBi0PI4WJMjwKXBennqBnO_VsUU0KnLneACHBHMYrOUJmotu7I=w2400',
+        'https://lh3.googleusercontent.com/pw/AP1GczNnraiM1rXin2XBfMFHjg_utx9_vsF6ssvBehwDhRljPgaLnSWBiQU1A15oykegjyEqCrwg7mwxiUKcKnuU3wcuMNcOv5-j2PVWg2qhiRA3vPRu5YVKgnhAu_YHvxtSzDks8IDjV8Qgt5MXeYiFHSslpm3K5m_c9vXpUEcGpm1_lSQGWS6WykVcXajNu5t6t8yqoRTkJs2K3CZXVxPbJnHJWZRZSEiDlAkMTvyiY3EKEaxUHdL3YspPmM_s0PHQ3c_d7lVz9MFDM5TKFkdUN-1r-VI15rhYT-BlxqPAt4PG1GIvCs3Ti7qisgdC2IeghJrOAHtvZ8DiKS1xu5U6jdeqfVcPGuEEUgktBCPv6Rj-GxSAQFsFpnLslTP6U2l7UwhBX59H6ofkMH5zHyR7y4wgsjUuT4nS5BhceKlBtX1G0W5Po4fLQFMoLVD6M_jMW5oAJTeD9YnFy_GaQx5LheqDQXGVbjtThDjQaviIAPYK19DY0QA90QrxksdbtvHFEL_SAGTans5fLYeRzyqExmWfSLLvfWWPwxN2QTx8bojPDtEVB2fPr1IjiuXQFRm7d81DDe-zKRzlC6G1_OCG4CuPY1jBqpKISa_xHyUY-DU8a1f5s01OjBN5GKf2r8uuXEg028LP4kRtoBBAAoK9peJ2la09iYkddNoQlWiIWXbHVEHwPMzuvUm_CpC5rxBLW4K5jKK9wya3SP_F-0cOyJJwFu9ClOcoY7jA3PlMcbHwfayqj96Y8PCbWD9yvt49MAo8PDbNvf3aNkgmB1SswUs8-Ykj-dqJFJUWk_tSYT9x064nSGEGKMp8cP1pwU7Ez8b6_Gd3lvLNNg1KjmpGiDlh8x_9AyKdImm65OnHNRMQz0F2BUN61fFdHpkFlyz_-CgPthVErms2MjTDnI-qlp_kkGNQw1wWYfqL4RUwZF1Qxm_y58OjOfFsu3bKL3gdDsjYpHS38BgnYm61BvaUY0jGTanUs7HzEmEAzzElYJOCPkeJIEiDqeFmwleq-w9MjNJllfGeWlmstIwF2woZs1QnpQhQPLD1YPewqMZkogzeXtA0WEVZTjWAf7ImRxNRAKKcSrCLSife1bu71vL5dfbJ4aESniIhEok=w2400',
+        'https://lh3.googleusercontent.com/pw/AP1GczO-msTKddItJOrUcAPU2eTVA85PCN7lvC8mN45LO-svRLxw3oRrx7K7JTe-Stdu1ZlnNdwxmNyZhGYE3WIJCKTc8TUQAAX6tS02OclsJU6-cqE5xCnxCEeTDwUTVsgjhctwspDHW39VzS4miCgXWxvDHOwQ5Ye5xq-gOnSslQfDOkbc20XIWR1OnT05Kq5gsW4bDZKBAorF0wP4toDa5uBcXh-WnUDsWJ10jJRwd9PdiuOpvZ632nxe7y6bTZJRPuAaUwf6fPbPifDNGrwVVbB9MNtQ9QYEXjV7RRnr_UXzY65An37N-L1zsDtgE3bUuR0he7F4_I_aD_ERfHtCV0gdFvoTwOWQu2CNnC0pDys73x1e5StO3B2IujV7DV5veHZqPVfJms7a8CPhTSGMoOY90NwEwTC9TTlMqY6WYWiyJNUBqEG31hePM5SHMTcIhBnKnt3tJf8Sc5ZQUvfeAu53CvpwG5I8Tlq6zqVa4nPAU4jJZXRJWCZpSrq1OBVt_xvZ9RFRZCbb5TnPQpoJVZWjGH8NbJpKuwdwnhLS5pYPEXSyUWJVJhz62EZlZiG3evAFeyEA5hgiB-0_iYeZ42jYmr3yg1cHjdGHKE9OCRbPP3NiHBfmbnw11cirS2tr1Q4DB-Ed6nrb3MOVeZBalUJbNz7ZX86c32eLbU-BR9U2SWRkG_eKa5jsR9LIProTHe4croiu4t9-pKHEiXKFK9-BQW0AXJltiIBRlJksN_D1eKsbJ1MftMoE5sX5kMYzjLGFrXyiqCLIEoTBhMV1YmqpQx99kf-J5LqO2cRkqx1Xhtbs8ivBbxaatVRhqLhhWGzn_f6JAe6WL8Qfbr86ApYzqQTgiEATCOw8D8zArAGk8daObrLKbbrL_I-xdL0PlFlBY4cGGUHlDBSFUOF1Gs9ZRllS9GmfQBwEzOBVY0EqI3lFYLrNuAAG9rmEasSCPjaHlE5L_FjYkEVuCqvsm1kUlZGFYMjdV12sisWgzeUQIu_QYchc4cCr_xZb9Y1JKQ_rlm_HcWG760DIZJV4rq0tFzCV0GQjk6kQUsuyo92ZUZlDCyvILs7kARD37HUJdvKjmrgmGMBVWyChMV8LAB6Adh4MZe7_Nq0=w2400',
+        'https://lh3.googleusercontent.com/pw/AP1GczMADfATZh_NiZUxBtGizFgHhJDDl-2p3ru0x49eUDmvyRjEL83YqX-svfokQzNndFPDiDnfHTl-2giB0xSpsXG9nS-cPwazjusiu0QyNBcod0tXJ9hbxoiQKN5oYY5QXf2RFwvYLJ6aJ7gp_IcmQbCOpZQ2klOHyEQr8rYDFOAU6W-JkQYkKG7e4PuCslBeA2Voo6P5rvE9qL9ZzRwkOfa8g9fxfI6PutOZNv5j0p8T-8lNZz2GBYXYX1jMfsI1NcLnO6nETcyWm2wuBsdh4bzkkqkm2dkhXUZF74XVbXgUc4qCS_z35sF3Jf86Yzcrl3kSOr9fCQY3USJVBn2AVMvBvWRCkbGYA4fD2Kro5YodwKB--f80Ug87C04VNzOi6NFz7Utsu1HuDBHT4W6ZJMkbg7QgWDqCdU_1tWTwXyS_89HdfrefRuQsoxHxeH6hKX-32E4wEgmPcr-PqvjanKbtSrwlackx0kgrWDn8xpNxPIdZWRhILB7vZBX41QiGjYx-Jy02XHQND3OKvxGS_fZtj2eoIMKr4xV85QBggqb2DEAVdxml0Dsia-FCUDntKY41oThgKNR9-QPiLUkP7gaZcgRndhJ67zjU_j0fjKISk37Q0phX4tdiifZW-AP3njGax3i89h2GADTwsBMIhEyiaKmf1JlTqIM_9R6T_dc1okLv2RpPptPrXNeqn7x-yTAmbsVOG3jwbr27vU_ZyTsrkA5txmeXLEmuIbKWeoHzyYZ0Q6t4rD2ED0OQK1V83EBxl3LdU3nigLjAXaflH5aED_A5A9nZXzVYZsMebXHl5sh26qGq-1LMySOObgQpVInACQKKNouwBH5x9_28XRfRSMpg2L4nzBfQxeqaQ9vPAoJlHuegtHUFtOvBekprJ7lecScmolZtg2FmMKz7mtvk5JwcahGGTUp7UsqQzOmShvnVDP2t_aCHGlNWU3izUAf-cg5R5LY-kMh1wpvSH2xctBO_VsD6GuxgOiPuDcNTt68RH45sQ5mKU6QK1c1qk2YJvTzLLhPcAdJdfvckjDS9JpKWHPSwO7ybcoMzTrkYJiUoDUPGVCO1q26FNiTl31bNs_uNzUZBJIiiGr_6O6WRSTeHvOdhsIo=w2400',
+        'https://lh3.googleusercontent.com/pw/AP1GczOZyAH2Au7tJFSSPLtYZm7jVgB4Dwf1azBHt01cyrbnv8W2l-ko-o6oFGRHygY1LyKUma-RrMAF1ex2JJiXOXlUWTIRz2gaWK9M0TmAY4hZ3J-8luXJfrwf-FBz_eAiRXG7QwqLQgEITEI6hBLMI7aS4HBOWM577V2vLGj5pYcHqxUV_vbRMbfPVtc2UGdoy91Ach_BMImOcLdKZNJRpubaMNt9nz8U9wVxoxFADfgEahDfuX_dDMEmS1-ekzTDIJZKM9Fa8mCa-kL1finYBiAibtppO7kl0hbd6G9NtGWrYzbJ3LD-2gW7L20xypPYn3l8wa-MCHW7bS8qNLrxLqLhJC-ZH_A7IHjH8-8luQLEqsUYuhSLoZIm0zGjIm3Fbxo_p6QX0nxXJxlWCv--zmyfCeyWRrCNXrQMZ2jRG5YiiS6kv86FIDAUxMMbAhEwdyqnMzJB-LPZG-MlOAUFXsuMxj8PaZ5jQZyX8P9kbHz0-7dkHZxaFqlozjpmTLiTn6UPZfX2SkczEFZmPygnyWW8rFipLAnNyDyqV-ZwJnjbPY4uQDSFvDe2ha2VAOeCONnPH7jhU8sGqix0_s0IGX2n6UQ9cuaHAmj8HGiLUO9GuIyinTGe9qAiBu6zf22BJXea9363GfDP4CuRKjCAtVmS4atQi4JdcwlaA7QRp22T3UeB3NGrVLOIlRqCwkDtRkCYt0pfhruq5dcNZ75sYOHm01c7B3oYCjkCFtTIwr7qavWXNx0qWRsEZ2GyKvD2m6swaxdKGlp7MoAIA1d2DvzrC0MeaJpapKnr3qIq-Ka2Zlz9mDHol9pZ5WhCzDOGKmuq8Km7FAFFrN5X7p1Ota-F-NJltXu_-R0k0ZB-uLKWE2NI24tfNqUKEHpHhtxuX471OCbZ7x5X7a48enmtBLqJ2pqQeIqIVMGQg1Jz6cj-3cqCyeS8qY6pdo5Fy-uAkossy556Xw43uf9EhsmHE-tTLXyiKW2WMnuK3HUrTRGQiAgMVBM2d7l3xI0csZB_jEJ9JHH3CoeoWi_jMve_6IHxldMkCByQTMD34-yXqpo4VPQri3-RgWytwFBYGyggC1LmeexB-km5YVlPJ7RsgPuYUfy1bcmpf4Y=w2400',
+        'https://lh3.googleusercontent.com/pw/AP1GczOZufQlwbG5-IEVImOdw6p7dEndhhLP0gp6aPtTEnzJu6uu9mQP3U91W0xJhBIiuqsNdn7lLipLpgOOlz-QAnJ9dDaGla_f3VNW33YaNyqw40yi_6JdqgId8hLHdtp2fcgI_J14cBAsf5CayOm2Ik3dNJt7H4KkpqB-hsk966ZpoMID1YqchGjbdQTQ_ahQd_zGSpvWXXgxzrI6jxJ4ZybR63UweaKLvDmdEYzyNQtN38n5EerPikwuwnbRNHqYy-QkVvyduuKtK9r2b58Qn1xYOoO2LI5ChLMYyLnFOCbaP94orfj3JbyQTWBvBUsvKRQaK6Z3jzU03Ya34J5apnVcKVa14aKm9nnRB4mgxDbB_5eU8OWvu_9yrSjcwfQefcgNGFN-8b4gGBirjFtlZoC1aea8i44z6OqaKTt_O-_oMt2qxgQ_-f7cA5UvxmQzqyuip78tAscE7ij8RICGGvI4uoYp5w7a5rbI0DxnBZvJH5cd5xf96i2lYYrQWJDE2VAEAmHbPPdwzpumIQo5quAYNj1msd66xg7i-uMUBLcO84bIaa__lyPU92Nhf3vvT_hQnikNzdipGrCCuNjy9s1NiefqZ5VS1N5DNih8S95DnudPQJcVWe1H89S63y0DEorGSj8BPkIuoz368mQFd-6VrzStv_ZOEvyCpySJZHho6fOk7OXKuGPCkdlsb6b6sNJ9b0yeNOvZiYrY_z-wQmHlT1pFd-SF31Jwsc9zy_y7oORlQBIh-cnhGkif-QtDFKOMfu1C1ohooI4uv9LE4w0TjIRchyZZYAhq7SMH2c3wZBEzPo_2OVaIJ4W56abFWsCjRk53chr9z35-i2thM3NijhxVF-Ty5KeAwomkRG3LBMpCJV4aABs_ClBrKJUBgu60GrXNG9a5Mv1-aLqdwyYnDehvRPvm0TJ0q3V79ApbOqnbn7MvVEAH6d8qqkBP84JXFFF7WqLYipT78k8tEt89IELuI9oGSj_IjUOTJgwqUXuycKO8BO_8eJIPjk_hZd8h7tXiVE3770q3sjC3gW4_ZxBOOA21fkQ_e5Kd3GOpKeYgJjt8TixGrc0fOiYi1ZrhK5ETGLawlhOWwVavsQgx_e52SuTJRDg=w2400',
+        'https://lh3.googleusercontent.com/pw/AP1GczNkgT-V9URrKwajWKxSnFfI9tUnfz_QBNateqjb_wGWJiXloFuB1lltH51Hp7CTMUdVO2C3osw5FTKgHaCAzvC3Fks19Mrz21aIdML4NlJzpESQ9sxtCe5X_FTN6i778ENGhP2W3vIVPRNdGlB1aVQ24HEukziLHre0I1MWYBO9ZiHYEZaQMWyvI_PibsXNZhqyb5E0eBmVLlJ3U-yhqjYS_KHkd71MYgQasK-m4P9qsRKTnCNb4eS_MAgB0VqqR-yvYv5u7rb1Q8soJJjwpbWMFW6yc8MUpW9XmtrKyWmWk4JRHzf31W17-OXoLKJK5Dc4io1_hRkUtyURv_zla6r63la90K-8K94fIIZEUkyDZGDDZrMlZ6KFm-pC0eWoRDay8RdTCH_1B2D_Th5DbLcgxvxlsaU5ObA_2x2Ix3XaNclygso0qYjiTjOjVgiYFrmB97Q0gPb1XIh0u-h0H4h3RH2xamjITai0Ydyn0yqTPmWf3rywpkaeX59Mnlmv-v3B9rnSz8xvP0MBlGJNn1szdKuBEXERB8z9bgO8bwvm4PsqTgOAJNZMCmwBvT7Vz3qCdWnipQ9hS1l1HmQi1wppb57fck0qY8k1LS8S0wZpSK-nAE3UZmt5P0Oad_HgZpfmSZOc37k3arNWThGPQ4dVbLotooeK_yS7OxgA4c9MXvwBqtaRTKuE-fPVvQqqOk3wyh90RwBRDck9wkDDASz9vRQ8pne6nRdqad4ciqirCm7dJJJ9px_DdnsrhObi2vJsh_HcTfi0ckvLl14GOe9irRCmx0jhBJnjM-ocDyxIDQ26bpIJX4PvZ9USwIbMD5D7o99XvRd5WrdBB0ikdkoRLbciIhWYpvXnwg3J5XmRPmqR9h4LuLRu6WVnrrnogvKW4pi5aWdrHcjSUjwn6QX3mKzUmar3tqoiaaLSJq4xvgi5PT-Pq_pFy5J6anwXg2JPkHjcmIx5gvjZ9ucBdXWG1QrTr9aj22KQCLq2vO58OP5ZOf_2FZQHrzsfseuJ0hbIA4HX2jb963eobzGu4i33M8aBPXGUEk0OjiGw7NXh73IWM_2qVbkLqDezr4M4vKmd8AYr4JVHlCYY0AesISEAC8KuCSsTWDE=w2400',
+        'https://images.squarespace-cdn.com/content/v1/659a30bd504f0e4ebcbd6580/197f04b8-ed20-47d3-a0ef-833acdf87f44/40ca0e97-f875-4f27-a118-b1798c49de66.jpg',
+        'https://lh3.googleusercontent.com/pw/AP1GczPUm1fUFJgBZ2HetBdSVga6nCuGxPCaKYm-gOyJxZmlXGFVN_2Fk-ERK0uL5-8i7nUJL5OR6g_bsW_QlwvyINU-KXeekYTyTLMf5DxfPfeTsOSNdP4bbDEPzVYUyb40k-rtL063pjim8SgEfZoomnmq2aBK3QbtyrR1GmicdqWQysz7YJwSFCakQkRD0286ngf_Tvqb9fzrcqadGlYIKwNW2u4388EfAy0axgtXOqXnJh1cpCKC09GpsmyqzE5vv2KAcIWXwgbMeRZf37DyHuVsmZFpj94SqyCyyUkeqsS6EVJp5IljehglWSEghLSFvW9cEwlFHQIU-DQTRStHqllicBqc6hiDfV2buWsqcKCCMXUbf8hqqeJwBLDQ8c1jH6wPF6Rqi6FXU69GvRcJDkYzNclwpC9AsauJ1qauwk2kDru1hO__6Gd2xoji_ReXLQLuVymVvj0cpY5_YU02mbQxFkISPpJQy0ofMmBLtX4TSdOzxv54uGNIKxe2eiIIGKeTVgKHvC0cp4gh0C_Wtl65OuDtovvNhPzJRgh7Ry7S873sYe_60nI-_riFHer1fyjdx5S96NQF7jzm8-ab8RqLDPQZ5rFSBIA8nJlX0AKn0yTVRPYW944Xr3xF1eyMYrHMOt_qLGPoXHXhattWx4t0sTCHeAskvY67aSgWtx2BSwC_Zps2DnxAaULVAvYonNKxagnAAS-QTl6O0QhbWo795ZH9mmaMbRNIc9SwZSC8FTN3JtkQAExwew8DJUW2-2_Shpge86TutKGGOghMF-BQNKCpVPBMSWUtmXjfNBZYGicSRIsJ2FhuHaKrALHZv6N7Du4OFnlS7HbtoNB63yJ4oTd8Jg8Jrc186gMg5OMUffrg8-8InI7PbWzOwvlfrSgrMPNhAI52AZT1R_1lLJvIPgCeTT2hHPd6yuX30P_6VvdU8nVFDn8lP8zpMBPLr9nsPPexBWi-H8xdKALSY8HcFDmarVGFdG5J5t-FGYvPAi120_ap-sdErlFeuRGYEzm_btuKrV6K8Vkwt8NiwPoEXysFQbTlL2qY4g_OFr_GIxYS9-j6e0QST25nrKOaxqJWwPpSBx6IqxoIc9VM2simwWOP5dX6fP8=w2400'
+      ],
+      'monday-motorbikes': [
+        'assets/hires/IMG_5835.png',
+        'assets/hires/IMG_3177.png',
+        'assets/hires/IMG_3159.png',
+        'assets/hires/IMG_3224.png',
+        'assets/hires/IMG_3029.png',
+        'assets/hires/IMG_3122.png',
+        'assets/hires/motorbike_acq.png',
+        'assets/hires/IMG_3032.png',
+        'assets/hires/IMG_1056.png',
+        'assets/hires/Screen_Shot_2023-05-13_at_5.45.04_PM.png'
+      ],
+      'battlebots': [
+        'https://images.squarespace-cdn.com/content/v1/659a30bd504f0e4ebcbd6580/74845498-2310-4301-82fa-bc20ff0f3c29/botabing+2002.jpg',
+        'https://images.squarespace-cdn.com/content/v1/659a30bd504f0e4ebcbd6580/6f60c63a-a5b7-4c6a-b758-b2283b9d0369/the+daily+advertiser+01+july+2001.jpg',
+        'https://images.squarespace-cdn.com/content/v1/659a30bd504f0e4ebcbd6580/ad9f02e2-4c2d-4727-bc09-09f8c834ec47/botabing+2001.jpg'
+      ],
+      'photography': [
+        'assets/hires/ACM04488.jpg',
+        'assets/hires/IMG_9835.jpg',
+        'https://images.squarespace-cdn.com/content/v1/659a30bd504f0e4ebcbd6580/adb3a1c3-f9b9-4db9-80c1-8a18ac7f4150/bm+2018-11.jpg',
+        'assets/hires/IMG_0094.jpg',
+        'assets/hires/IMG_6697.jpg',
+        'assets/hires/IMG_4596.jpg',
+        'assets/hires/sp-8.jpg',
+        'assets/hires/IMG_5309.jpg',
+        'assets/hires/IMG_1647.jpg',
+        'assets/hires/IMG_2217.jpg',
+        'assets/hires/BCM01483-Enhanced-NR.jpg',
+        'assets/hires/DSC01845.jpg',
+        'assets/hires/IMG_6630.jpg',
+        'assets/hires/BM2019IG--8.jpg',
+        'assets/hires/IMG_3657.jpg',
+        'https://images.squarespace-cdn.com/content/v1/659a30bd504f0e4ebcbd6580/f5f2fa9b-a4cc-4e29-9313-e0073c79895a/bm+2018-5.jpg'
+      ]
+    };
+
+    document.querySelectorAll('.gallery-shell[data-gallery]').forEach(shell => {
+      const key = shell.getAttribute('data-gallery');
+      const urls = GALLERIES[key] || [];
+      if (!urls.length) return;
+
+      shell.innerHTML = `
+        <button type="button" class="gallery-nav prev" aria-label="Previous photo">&lsaquo;</button>
+        <div class="gallery-track">
+          ${urls.map((u, i) => `
+            <div class="gallery-slide">
+              <img src="${fullRes(u)}" alt="${key} photo ${i + 1}" loading="${i < 2 ? 'eager' : 'lazy'}" decoding="async" />
+            </div>
+          `).join('')}
+        </div>
+        <button type="button" class="gallery-nav next" aria-label="Next photo">&rsaquo;</button>
+        <div class="gallery-footer">
+          <div class="gallery-thumbs"></div>
+          <span class="gallery-counter">1 / ${urls.length}</span>
+        </div>
+      `;
+
+      const track = shell.querySelector('.gallery-track');
+      const thumbsWrap = shell.querySelector('.gallery-thumbs');
+      const counter = shell.querySelector('.gallery-counter');
+      let activeIdx = 0;
+
+      const thumbBtns = urls.map((u, i) => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'gallery-thumb' + (i === 0 ? ' active' : '');
+        b.setAttribute('aria-label', `Photo ${i + 1}`);
+        b.innerHTML = `<img src="${thumbRes(u)}" alt="" loading="lazy" />`;
+        b.addEventListener('click', () => goTo(i));
+        thumbsWrap.appendChild(b);
+        return b;
+      });
+
+      function setActive(i) {
+        activeIdx = i;
+        counter.textContent = `${i + 1} / ${urls.length}`;
+        thumbBtns.forEach((b, idx) => b.classList.toggle('active', idx === i));
+        thumbBtns[i].scrollIntoView({ behavior: 'smooth', inline: 'nearest', block: 'nearest' });
+      }
+
+      function goTo(i) {
+        const next = (i + urls.length) % urls.length;
+        track.scrollTo({ left: next * track.clientWidth, behavior: 'smooth' });
+        setActive(next);
+      }
+
+      shell.querySelector('.prev').addEventListener('click', () => goTo(activeIdx - 1));
+      shell.querySelector('.next').addEventListener('click', () => goTo(activeIdx + 1));
+
+      // Sync counter & active thumbnail when user swipes natively on iPhone
+      let scrollTimer;
+      track.addEventListener('scroll', () => {
+        clearTimeout(scrollTimer);
+        scrollTimer = setTimeout(() => {
+          const idx = Math.round(track.scrollLeft / Math.max(track.clientWidth, 1));
+          if (idx !== activeIdx && idx >= 0 && idx < urls.length) setActive(idx);
+        }, 60);
+      }, { passive: true });
+    });
+  </script>
+</body>
+</html>
